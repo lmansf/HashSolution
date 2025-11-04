@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Promo Code</title>
+</head>
+<body>
+    <header>
+        <h1>Promo Code</h1>
+    </header>
+
+    <main>
+        <p>Have a promo code? Enter it here, or go back to the membership page.</p>
+
+        <form action="#" method="post" id="promo-form" autocomplete="off">
+            <label for="promo-code">Promo code</label>
+            <input type="text" id="promo-code" name="promo-code" required />
+            <button type="submit">Apply</button>
+        </form>
+
+        <p><a href="1_membership.html">← Back to Membership</a></p>
+    </main>
+
+<script>
+function getCookie(name) {
+    var dc = document.cookie;
+    var prefix = name + "=";
+    var begin = dc.indexOf("; " + prefix);
+    if (begin == -1) {
+        begin = dc.indexOf(prefix);
+        if (begin != 0) return null;
+    }
+    else
+    {
+        begin += 2;
+        var end = document.cookie.indexOf(";", begin);
+        if (end == -1) {
+        end = dc.length;
+        }
+    }
+
+    return decodeURI(dc.substring(begin + prefix.length, end));
+} 
+
+function fillFormFromCookies() {
+    const promo = getCookie('promo');
+
+    if (promo) {
+        document.getElementById('promo-code').value = promo;
+    }
+}
+// Call the function when the page loads
+window.onload = fillFormFromCookies;
+</script>
+
+
+
+</body>
+</html>
